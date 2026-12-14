@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaduna Youth Decide 2027</title>
+<style>
+:root {
+  --navy:#101d35;
+  --blue:#174a86;
+  --gold:#d5a83e;
+  --light:#f4f6fa;
+  --white:#fff;
+  --text:#202b3c;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:linear-gradient(120deg,#101d35,#174a86);
+  color:white;
+  padding:28px 18px;
+  text-align:center;
+  border-bottom:5px solid var(--gold);
+}
+header h1 { margin:0 0 8px; font-size:25px; }
+header p { margin:6px 0; }
+.tagline { color:#f2cf78; font-weight:bold; letter-spacing:1px; }
+.container { max-width:850px; margin:24px auto; padding:0 14px; }
+.card {
+  background:white;
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 3px 15px #17243b12;
+}
+h2 { color:var(--navy); margin-top:0; }
+h3 { color:var(--blue); }
+label { display:block; font-weight:bold; margin:14px 0 7px; }
+input, select {
+  width:100%;
+  padding:12px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:16px;
+  background:white;
+}
+button {
+  border:0;
+  border-radius:7px;
+  padding:13px 19px;
+  background:var(--blue);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover { opacity:.9; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.primary { background:var(--blue); }
+.gold { background:#b88920; }
+.secondary { background:#e8edf5; color:var(--navy); }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+.ballot {
+  border:1px solid #dce2eb;
+  padding:14px;
+  border-radius:9px;
+  margin:10px 0;
+  cursor:pointer;
+}
+.ballot:hover { border-color:var(--blue); background:#f7faff; }
+.ballot input { width:auto; margin-right:9px; }
+.hidden { display:none; }
+.notice {
+  background:#fff6df;
+  border-left:4px solid var(--gold);
+  padding:13px;
+  border-radius:5px;
+  line-height:1.5;
+}
+.success {
+  background:#e8f7ed;
+  border-left:4px solid #23834b;
+  padding:13px;
+  border-radius:5px;
+}
+.muted { color:#687487; font-size:14px; line-height:1.5; }
+.progress {
+  height:8px; background:#e3e8f0; border-radius:10px;
+  overflow:hidden; margin:14px 0;
+}
+.progress div { height:100%; background:var(--gold); width:0%; }
+.result-row { margin:14px 0; }
+.bar { height:10px; background:#e8edf5; border-radius:10px; overflow:hidden; }
+.bar span { display:block; height:100%; background:var(--blue); }
+footer {
+  text-align:center; padding:25px 15px; color:#6b7482;
+  font-size:13px;
+}
+.small { font-size:13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KADUNA YOUTH DECIDE 2027</h1>
+  <p class="tagline">YOUR VOICE. YOUR CHOICE. YOUR FUTURE.</p>
+  <p>Independent Statewide Public Opinion Poll</p>
+  <p><strong>Organised by KADUNA YOUTH IMPACT (KYI)</strong></p>
+</header>
+
+<main class="container">
+
+  <section class="card" id="home">
+    <h2>Welcome to Kaduna Youth Decide 2027</h2>
+    <p>Make your preference known across five political positions in Kaduna State and Nigeria.</p>
+    <div class="notice">
+      <strong>Poll period:</strong> 16 December 2026 – 25 December 2026<br>
+      <strong>Coverage:</strong> All 23 Local Government Areas of Kaduna State<br>
+      <strong>Ballots:</strong> President, Governor, Senator, House of Representatives and State Assembly.
+    </div>
+    <p class="muted">This is an independent public opinion poll organised by KYI. It is not an official INEC election and does not cast a legal vote.</p>
+    <button class="primary" onclick="startPoll()">Start Poll</button>
+    <button class="secondary" onclick="showResults()">View Results</button>
+  </section>
+
+  <section class="card hidden" id="registration">
+    <h2>Participant Registration</h2>
+    <p class="muted">Only basic information is requested. Do not enter your NIN or voter card number.</p>
+
+    <label for="participant">Display name</label>
+    <input id="participant" type="text" placeholder="Enter your name or nickname" maxlength="50">
+
+    <label for="age">Age range</label>
+    <select id="age">
+      <option value="">Select age range</option>
+      <option>Under 18</option>
+      <option>18–24</option>
+      <option>25–34</option>
+      <option>35–44</option>
+      <option>45 and above</option>
+    </select>
+
+    <label for="district">Senatorial district</label>
+    <select id="district" onchange="updateLGAs()">
+      <option value="">Select senatorial district</option>
+      <option>Kaduna North</option>
+      <option>Kaduna Central</option>
+      <option>Kaduna South</option>
+    </select>
+
+    <label for="lga">Local Government Area</label>
+    <select id="lga">
+      <option value="">Select LGA</option>
+    </select>
+
+    <label class="small">
+      <input type="checkbox" id="consent" style="width:auto">
+      I understand this is a public opinion poll, not an official election, and I agree to the poll rules.
+    </label>
+
+    <div class="actions">
+      <button onclick="beginBallot()">Continue to Ballot</button>
+      <button class="secondary" onclick="goHome()">Back</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="voting">
+    <h2 id="ballotTitle">Ballot</h2>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="muted" id="stepText"></p>
+    <div id="candidateOptions"></div>
+    <div class="actions">
+      <button class="secondary" id="previousBtn" onclick="previousBallot()">Previous</button>
+      <button id="nextBtn" onclick="nextBallot()">Next</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="review">
+    <h2>Review Your Selections</h2>
+    <p>Please check all five selections before submitting.</p>
+    <div id="reviewContent"></div>
+    <div class="notice">After submission, your selections will be locked in this browser.</div>
+    <div class="actions">
+      <button class="secondary" onclick="editBallot()">Edit Selections</button>
+      <button class="gold" onclick="submitBallot()">Submit My Preferences</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="confirmation">
+    <h2>Submission Received</h2>
+    <div class="success">
+      Your poll preferences have been saved on this device.
+    </div>
+    <p id="reference"></p>
+    <p class="muted">This is a local prototype. Your submission is not sent to a central server and will not appear on other devices.</p>
+    <button onclick="showResults()">View Poll Results</button>
+    <button class="secondary" onclick="goHome()">Home</button>
+  </section>
+
+  <section class="card hidden" id="results">
+    <h2>Live Poll Results</h2>
+    <p class="muted">These results are calculated from submissions saved in this browser only.</p>
+    <h3 id="totalResponses">Total submissions: 0</h3>
+    <div id="resultContent"></div>
+    <div class="actions">
+      <button class="secondary" onclick="goHome()">Back to Home</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>KADUNA YOUTH IMPACT (KYI)</strong><br>
+  Kaduna Youth Decide 2027<br>
+  Independent Public Opinion Poll — Not an official INEC election.
+</footer>
+
+<script>
+// ----------------------------------------------------
+// EDITABLE DEMO CANDIDATE LISTS
+// Replace these sample entries with verified official
+// candidate names and party affiliations before launch.
+// ----------------------------------------------------
+
+const candidates = {
+  "President of Nigeria": [
+    {name:"Demo Candidate A", party:"Demo Party A"},
+    {name:"Demo Candidate B", party:"Demo Party B"},
+    {name:"Demo Candidate C", party:"Demo Party C"}
+  ],
+  "Governor of Kaduna State": [
+    {name:"Demo Candidate A", party:"Demo Party A"},
+    {name:"Demo Candidate B", party:"Demo Party B"},
+    {name:"Demo Candidate C", party:"Demo Party C"}
+  ],
+  "Senator": [
+    {name:"Demo Candidate A", party:"Demo Party A"},
+    {name:"Demo Candidate B", party:"Demo Party B"},
+    {name:"Demo Candidate C", party:"Demo Party C"}
+  ],
+  "House of Representatives": [
+    {name:"Demo Candidate A", party:"Demo Party A"},
+    {name:"Demo Candidate B", party:"Demo Party B"},
+    {name:"Demo Candidate C", party:"Demo Party C"}
+  ],
+  "Kaduna State House of Assembly": [
+    {name:"Demo Candidate A", party:"Demo Party A"},
+    {name:"Demo Candidate B", party:"Demo Party B"},
+    {name:"Demo Candidate C", party:"Demo Party C"}
+  ]
+};
+
+const districts = {
+  "Kaduna North": [
+    "Ikara","Kubau","Kudan","Lere","Makarfi","Sabon Gari","Soba","Zaria"
+  ],
+  "Kaduna Central": [
+    "Birnin Gwari","Chikun","Giwa","Igabi","Kaduna North","Kaduna South","Kajuru"
+  ],
+  "Kaduna South": [
+    "Jaba","Jema'a","Kachia","Kagarko","Kaura","Kauru","Sanga","Zangon Kataf"
+  ]
+};
+
+const positions = Object.keys(candidates);
+let currentStep = 0;
+let selections = {};
+let participant = {};
+const STORAGE_KEY = "kyi_kaduna_youth_decide_demo";
+
+// Poll dates are in West Africa Time (UTC+1).
+const pollOpens = new Date("2026-12-16T00:00:00+01:00");
+const pollCloses = new Date("2026-12-25T23:59:59+01:00");
+
+function pollIsOpen() {
+  const now = new Date();
+  return now >= pollOpens && now <= pollCloses;
+}
+
+function formatDate(date) {
+  return date.toLocaleString("en-NG", {
+    timeZone:"Africa/Lagos",
+    dateStyle:"medium",
+    timeStyle:"short"
+  }) + " WAT";
+}
+
+function startPoll() {
+  if (!pollIsOpen()) {
+    alert("The poll is scheduled to open on 16 December 2026 and close on 25 December 2026 (West Africa Time).");
+    return;
+  }
+  if (localStorage.getItem("kyi_demo_submitted")) {
+    alert("A submission has already been recorded in this browser.");
+    return;
+  }
+  showOnly("registration");
+}
+
+function updateLGAs() {
+  const district = document.getElementById("district").value;
+  const lgaSelect = document.getElementById("lga");
+  lgaSelect.innerHTML = '<option value="">Select LGA</option>';
+
+  (districts[district] || []).forEach(lga => {
+    const option = document.createElement("option");
+    option.value = lga;
+    option.textContent = lga;
+    lgaSelect.appendChild(option);
+  });
+}
+
+function beginBallot() {
+  const name = document.getElementById("participant").value.trim();
+  const age = document.getElementById("age").value;
+  const district = document.getElementById("district").value;
+  const lga = document.getElementById("lga").value;
+  const consent = document.getElementById("consent").checked;
+
+  if (!name || !age || !district || !lga || !consent) {
+    alert("Please complete the registration fields and accept the poll rules.");
+    return;
+  }
+
+  participant = {name, age, district, lga};
+  currentStep = 0;
+  selections = {};
+  renderBallot();
+}
+
+function renderBallot() {
+  showOnly("voting");
+
+  const position = positions[currentStep];
+  document.getElementById("ballotTitle").textContent = position;
+  document.getElementById("stepText").textContent =
+    `Ballot ${currentStep + 1} of ${positions.length}`;
+
+  document.getElementById("progressBar").style.width =
+    ((currentStep + 1) / positions.length * 100) + "%";
+
+  const container = document.getElementById("candidateOptions");
+  container.innerHTML = "";
+
+  candidates[position].forEach((candidate, index) => {
+    const label = document.createElement("label");
+    label.className = "ballot";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "candidate";
+    radio.value = String(index);
+    radio.checked = selections[position] === index;
+
+    const text = document.createElement("span");
+    text.textContent = candidate.name + " — " + candidate.party;
+
+    label.appendChild(radio);
+    label.appendChild(text);
+    container.appendChild(label);
+  });
+
+  document.getElementById("previousBtn").disabled = currentStep === 0;
+  document.getElementById("nextBtn").textContent =
+    currentStep === positions.length - 1 ? "Review Selections" : "Next";
+}
+
+function saveCurrentSelection() {
+  const selected = document.querySelector('input[name="candidate"]:checked');
+  if (!selected) {
+    alert("Please select one candidate to continue.");
+    return false;
+  }
+  selections[positions[currentStep]] = Number(selected.value);
+  return true;
+}
+
+function nextBallot() {
+  if (!saveCurrentSelection()) return;
+
+  if (currentStep < positions.length - 1) {
+    currentStep++;
+    renderBallot();
+  } else {
+    renderReview();
+  }
+}
+
+function previousBallot() {
+  if (currentStep > 0) {
+    saveCurrentSelection();
+    currentStep--;
+    renderBallot();
+  }
+}
+
+function renderReview() {
+  showOnly("review");
+  const content = document.getElementById("reviewContent");
+  content.innerHTML = "";
+
+  positions.forEach(position => {
+    const candidate = candidates[position][selections[position]];
+    const item = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = position + ": ";
+    item.appendChild(strong);
+    item.appendChild(document.createTextNode(
+      candidate ? candidate.name + " (" + candidate.party + ")" : "Not selected"
+    ));
+    content.appendChild(item);
+  });
+}
+
+function editBallot() {
+  currentStep = 0;
+  renderBallot();
+}
+
+function submitBallot() {
+  if (!pollIsOpen()) {
+    alert("The poll is closed.");
+    return;
+  }
+
+  if (positions.some(position => selections[position] === undefined)) {
+    alert("Please complete all five ballots.");
+    return;
+  }
+
+  const submissions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  const reference = "KYI-" + Date.now().toString(36).toUpperCase();
+
+  submissions.push({
+    reference,
+    participant,
+    selections,
+    submittedAt: new Date().toISOString()
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
+  localStorage.setItem("kyi_demo_submitted", "yes");
+
+  document.getElementById("reference").textContent =
+    "Your reference number: " + reference;
+
+  showOnly("confirmation");
+}
+
+function showResults() {
+  const submissions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  document.getElementById("totalResponses").textContent =
+    "Total submissions: " + submissions.length;
+
+  const resultContent = document.getElementById("resultContent");
+  resultContent.innerHTML = "";
+
+  positions.forEach(position => {
+    const heading = document.createElement("h3");
+    heading.textContent = position;
+    resultContent.appendChild(heading);
+
+    const counts = candidates[position].map((candidate, index) => ({
+      candidate,
+      count: submissions.filter(s => s.selections[position] === index).length
+    }));
+
+    counts.forEach(item => {
+      const percent = submissions.length
+        ? (item.count / submissions.length * 100)
+        : 0;
+
+      const row = document.createElement("div");
+      row.className = "result-row";
+
+      const name = document.createElement("p");
+      name.textContent = `${item.candidate.name} (${item.candidate.party}) — ${item.count} (${percent.toFixed(1)}%)`;
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+
+      const fill = document.createElement("span");
+      fill.style.width = percent + "%";
+      bar.appendChild(fill);
+
+      row.appendChild(name);
+      row.appendChild(bar);
+      resultContent.appendChild(row);
+    });
+  });
+
+  showOnly("results");
+}
+
+function showOnly(sectionId) {
+  ["home","registration","voting","review","confirmation","results"]
+    .forEach(id => document.getElementById(id).classList.add("hidden"));
+
+  document.getElementById(sectionId).classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function goHome() {
+  showOnly("home");
+}
+</script>
+</body>
+</html>
